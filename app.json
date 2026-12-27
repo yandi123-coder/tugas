@@ -20,10 +20,20 @@
         {
           "locationWhenInUsePermission": "Aplikasi menggunakan lokasi untuk mencatat tempat belanja."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "af8092c3-1fd0-4727-8fdd-ab221e640e6f"
+      }
+    },
+    "android": {
+      "package": "com.yan_77.belanjayuk"
     }
   }
 }

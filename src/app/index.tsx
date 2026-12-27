@@ -37,6 +37,7 @@ const confirmAction = (
   title: string,
   message: string,
   onConfirm: () => void,
+  label = "Hapus",
 ) => {
   if (Platform.OS === "web") {
     if (window.confirm(message)) onConfirm();
@@ -44,7 +45,7 @@ const confirmAction = (
   }
   Alert.alert(title, message, [
     { text: "Batal", style: "cancel" },
-    { text: "Hapus", style: "destructive", onPress: onConfirm },
+    { text: label, style: "destructive", onPress: onConfirm },
   ]);
 };
 
@@ -117,7 +118,25 @@ export default function HomeScreen() {
   };
 
   const handleFinish = () =>
-    scrollRef.current?.scrollTo({ y: chartY.current, animated: true });
+    confirmAction(
+      "Selesai belanja?",
+      remainingCount > 0
+        ? `Masih ada ${remainingCount} barang belum dibeli. Semua barang akan dihapus dari daftar.`
+        : "Semua barang akan dihapus dari daftar.",
+      async () => {
+        await clearItems();
+        setSearch("");
+        setFilter("Semua");
+        setCategoryFilter("Semua kategori");
+        // Tunggu layar diperbarui sebelum menggulir ke grafik.
+        setTimeout(
+          () =>
+            scrollRef.current?.scrollTo({ y: chartY.current, animated: true }),
+          300,
+        );
+      },
+      "Selesai",
+    );
 
   const handleDelete = (item: ShoppingItem) =>
     confirmAction(
